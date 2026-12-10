@@ -11,7 +11,7 @@ async function loadData() {
         if (userRes.status === 401 || userRes.status === 403 || users.error) {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
-            return location.href = '/login';
+            return location.href = 'login.html';
         }
         if (!Array.isArray(users)) {
             console.warn("API returned non-array (possibly rate limited)", users);

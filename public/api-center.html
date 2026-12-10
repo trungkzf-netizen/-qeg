@@ -180,14 +180,14 @@
         </main>
     </div>
 
-    <script src="assets/js/sidebar.js?v=1.1"></script>
-    <script src="assets/js/header.js?v=1.1"></script>
+    <script src="assets/js/sidebar.js?v=2.6"></script>
+    <script src="assets/js/header.js?v=2.6"></script>
     <script>
         let currentKey = '';
 
         async function loadInfo() {
             const token = localStorage.getItem('token');
-            if (!token) return location.href = '/login';
+            if (!token) return location.href = 'login.html';
 
             try {
                 const res = await fetch('/api/user/info', {
@@ -197,7 +197,7 @@
                 if (data.error || res.status === 401 || res.status === 403) {
                     localStorage.removeItem('token');
                     localStorage.removeItem('user');
-                    return location.href = '/login';
+                    return location.href = 'login.html';
                 }
 
                 document.getElementById('dispUser').innerText = data.username;
@@ -256,7 +256,7 @@
         function logout() {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
-            location.href = '/login';
+            location.href = 'login.html';
         }
 
         loadInfo();

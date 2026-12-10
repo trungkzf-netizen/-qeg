@@ -173,17 +173,17 @@
             </div>
         </main>
     </div>
-    <script src="assets/js/sidebar.js?v=1.1"></script>
-    <script src="assets/js/header.js?v=1.1"></script>
+    <script src="assets/js/sidebar.js?v=2.6"></script>
+    <script src="assets/js/header.js?v=2.6"></script>
     <script>
         const user = localStorage.getItem('user');
         const token = localStorage.getItem('token');
-        if (!token) location.href = '/login';
+        if (!token) location.href = 'login.html';
 
         function logout() {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
-            location.href = '/login';
+            location.href = 'login.html';
         }
 
         // HUD notifications are now handled globally via header.js
@@ -291,7 +291,7 @@
             } else {
                 localStorage.removeItem('token');
                 localStorage.removeItem('user');
-                location.href = '/login';
+                location.href = 'login.html';
             }
         }
         loadUserInfo();

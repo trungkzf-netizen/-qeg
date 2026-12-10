@@ -89,11 +89,11 @@
         </main>
     </div>
 
-    <script src="assets/js/sidebar.js?v=1.1"></script>
-    <script src="assets/js/header.js?v=1.1"></script>
+    <script src="assets/js/sidebar.js?v=2.6"></script>
+    <script src="assets/js/header.js?v=2.6"></script>
     <script>
         const token = localStorage.getItem('token');
-        if (!token) location.href = '/login';
+        if (!token) location.href = 'login.html';
 
         async function loadUserInfo() {
             const res = await fetch('/api/user/info', {
@@ -104,7 +104,7 @@
                 document.getElementById('dispUser').innerText = data.username;
                 document.getElementById('telegramIdField').value = data.telegramId || "";
             } else {
-                location.href = '/login';
+                location.href = 'login.html';
             }
         }
         loadUserInfo();
@@ -147,7 +147,7 @@
                     if (isPassChange) {
                         setTimeout(() => {
                             localStorage.removeItem('token');
-                            location.href = '/login';
+                            location.href = 'login.html';
                         }, 2000);
                     } else {
                         loadUserInfo();
