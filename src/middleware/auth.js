@@ -36,7 +36,17 @@ const authenticateToken = (req, res, next) => {
         } catch (e) { }
     }
 
-    return sendResponse(res, 401, { message: "Unauthorized" });
+    // 3. Guest Free Access Fallback (no login required)
+    req.user = {
+        username: 'Guest',
+        plan: 'Free',
+        slots: 2,
+        concurrents: 2,
+        expiration: 'Lifetime',
+        apiKey: 'guest-free',
+        telegramId: ''
+    };
+    return next();
 };
 
 module.exports = { authenticateToken, sendResponse };

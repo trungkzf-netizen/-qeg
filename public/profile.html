@@ -89,22 +89,25 @@
         </main>
     </div>
 
-    <script src="assets/js/sidebar.js?v=2.6"></script>
-    <script src="assets/js/header.js?v=2.6"></script>
+    <script src="assets/js/sidebar.js?v=2.7"></script>
+    <script src="assets/js/header.js?v=2.7"></script>
     <script>
-        const token = localStorage.getItem('token');
-        if (!token) location.href = 'login.html';
+        const token = localStorage.getItem('token') || '';
 
         async function loadUserInfo() {
-            const res = await fetch('/api/user/info', {
-                headers: { 'Authorization': 'Bearer ' + token }
-            });
-            const data = await res.json();
-            if (data.username) {
-                document.getElementById('dispUser').innerText = data.username;
-                document.getElementById('telegramIdField').value = data.telegramId || "";
-            } else {
-                location.href = 'login.html';
+            try {
+                const res = await fetch('/api/user/info', {
+                    headers: token ? { 'Authorization': 'Bearer ' + token } : {}
+                });
+                const data = await res.json();
+                if (data.username) {
+                    document.getElementById('dispUser').innerText = data.username;
+                    document.getElementById('telegramIdField').value = data.telegramId || "";
+                } else {
+                    document.getElementById('dispUser').innerText = 'Guest';
+                }
+            } catch (e) {
+                document.getElementById('dispUser').innerText = 'Guest';
             }
         }
         loadUserInfo();

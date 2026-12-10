@@ -568,8 +568,8 @@
             <div class="footer-col" id="footerLinks">
                 <h4 style="text-shadow: 0 0 10px rgba(0, 255, 157, 0.3);">PLATFORM</h4>
                 <ul>
-                    <li><a href="login.html">Identity Verification</a></li>
                     <li><a href="dashboard.html">Operation Room</a></li>
+                    <li><a href="dashboard.html">Control Panel</a></li>
                     <li><a href="api-center.html">API Documentation</a></li>
                     <li><a href="methods.html">Method Analytics</a></li>
                 </ul>
@@ -602,7 +602,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script src="assets/js/header.js?v=2.6"></script>
+    <script src="assets/js/header.js?v=2.7"></script>
     <script src="assets/js/main.js?v=2.5"></script>
     <script>
         let tgAdminLink = "#";
@@ -685,7 +685,7 @@
                             <span style="color:${p.api_access ? 'var(--neon-green)' : '#555'};">${apiB} API</span>
                             <span style="color:${p.cnc_access ? 'var(--neon-purple)' : '#555'};">${cncB} CNC</span>
                         </div>
-                        <button onclick="window.location.href='register.html'" class="btn-neon" 
+                        <button onclick="window.location.href='dashboard.html'" class="btn-neon" 
                                 style="width:100%; letter-spacing:1px; ${isF ? 'background:var(--neon-green);color:#000;border:none;' : ''}">
                             INITIALIZE ACCESS
                         </button>

@@ -250,28 +250,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     hamburger.onclick = toggleMenu;
 
-    // Links Config
+    // Links Config (no login/register required)
     const links = [
         { text: 'HOME', action: () => location.href = 'index.html' },
         { text: 'MOBILE APP', action: () => location.href = 'download.html' },
-        { text: 'METHODS', action: () => location.href = 'methods.html' }
+        { text: 'METHODS', action: () => location.href = 'methods.html' },
+        { text: 'DASHBOARD', action: () => location.href = 'dashboard.html' }
     ];
-
-    if (token) {
-        links.push({ text: 'DASHBOARD', action: () => location.href = 'dashboard.html' });
-        if (isDashboard) {
-            links.push({
-                text: 'LOGOUT', action: () => {
-                    localStorage.removeItem('token');
-                    localStorage.removeItem('user');
-                    location.href = 'login.html';
-                }
-            });
-        }
-    } else {
-        links.push({ text: 'LOGIN', action: () => location.href = 'login.html' });
-        links.push({ text: 'REGISTER', action: () => location.href = 'register.html' });
-    }
 
     // Populate Desktop
     const navActions = document.createElement('div');

@@ -173,17 +173,16 @@
             </div>
         </main>
     </div>
-    <script src="assets/js/sidebar.js?v=2.6"></script>
-    <script src="assets/js/header.js?v=2.6"></script>
+    <script src="assets/js/sidebar.js?v=2.7"></script>
+    <script src="assets/js/header.js?v=2.7"></script>
     <script>
-        const user = localStorage.getItem('user');
-        const token = localStorage.getItem('token');
-        if (!token) location.href = 'login.html';
+        const user = localStorage.getItem('user') || JSON.stringify({ username: 'Guest', plan: 'Free' });
+        const token = localStorage.getItem('token') || '';
 
         function logout() {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
-            location.href = 'login.html';
+            location.href = 'index.html';
         }
 
         // HUD notifications are now handled globally via header.js
@@ -291,7 +290,7 @@
             } else {
                 localStorage.removeItem('token');
                 localStorage.removeItem('user');
-                location.href = 'login.html';
+                console.warn('Auth check skipped (guest mode)');
             }
         }
         loadUserInfo();

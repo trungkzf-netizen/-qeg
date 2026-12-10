@@ -48,8 +48,8 @@ ${user && user.plan === 'Admin' ? `
                  </div>
                  ` : ''}
                 <div class="nav-item" style="margin-top: 50px; border-top: 1px solid rgba(255,100,100,0.1); padding-top: 20px;">
-                    <a href="javascript:void(0)" onclick="logout()" class="nav-link logout-link glitch-hover">
-                        LOGOUT
+                    <a href="index.html" class="nav-link glitch-hover">
+                        HOME
                     </a>
                 </div>
             </nav>
