@@ -82,10 +82,10 @@
                     style="width: 100%; box-shadow: 0 0 20px rgba(0, 255, 157, 0.3);">⟳ LOGIN ⟳</button>
 
                 <div style="margin-top: 15px;">
-                    <button type="button" onclick="location.href='/register'" class="btn-neon"
+                    <button type="button" onclick="location.href='register.html'" class="btn-neon"
                         style="background: transparent; border-color: rgba(0, 255, 157, 0.3); color: var(--neon-green); width: 100%; font-size: 0.8rem; letter-spacing: 2px; text-shadow: 0 0 10px var(--neon-green); box-shadow: 0 0 15px rgba(0, 255, 157, 0.1);">⟳
                         CREATE AN ACCOUNT ⟳</button>
-                    <button type="button" onclick="location.href='/'" class="btn-neon"
+                    <button type="button" onclick="location.href='index.html'" class="btn-neon"
                         style="background: transparent; border-color: rgba(255,255,255,0.2); color: #888; width: 100%; font-size: 0.8rem; letter-spacing: 2px; margin-top: 10px;">◄
                         BACK TO HOME ►</button>
                 </div>
@@ -116,7 +116,7 @@
     <script>
         // --- PROACTIVE SESSION REDIRECT ---
         if (localStorage.getItem('token')) {
-            location.href = '/dashboard';
+            location.href = 'dashboard.html';
         }
 
         particlesJS("particles-js", {
@@ -160,7 +160,7 @@
                     submitBtn.style.borderColor = '#00ff9d';
                     localStorage.setItem('user', JSON.stringify({ username: username, plan: data.plan }));
                     localStorage.setItem('token', data.token);
-                    setTimeout(() => location.href = data.isAdmin ? '/admin' : '/dashboard', 800);
+                    setTimeout(() => location.href = data.isAdmin ? 'admin.html' : 'dashboard.html', 800);
                 } else {
                     submitBtn.classList.remove('loading');
                     submitBtn.innerText = 'LOGIN';

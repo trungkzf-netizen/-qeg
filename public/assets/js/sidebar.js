@@ -20,29 +20,29 @@ document.addEventListener('DOMContentLoaded', () => {
     // Sidebar Template
     const sidebarHTML = `
         <aside class="sidebar">
-            <a href="/" class="sidebar-logo flicker-heavy">
+            <a href="index.html" class="sidebar-logo flicker-heavy">
                 <img src="assets/img/logo.png" alt="Logo">
                 <span class="glitch-hover">G-STRESSER</span>
             </a>
             <nav class="nav-menu">
                 <div class="nav-item">
-                    <a href="/dashboard" class="nav-link ${path === '/dashboard' ? 'active' : ''} glitch-hover">
+                    <a href="dashboard.html" class="nav-link ${path.includes('dashboard') ? 'active' : ''} glitch-hover">
                         Dashboard
                     </a>
                 </div>
                 <div class="nav-item">
-                    <a href="/api-center" class="nav-link ${path === '/api-center' ? 'active' : ''} glitch-hover">
+                    <a href="api-center.html" class="nav-link ${path.includes('api-center') ? 'active' : ''} glitch-hover">
                         API CENTER
                     </a>
                 </div>
                 <div class="nav-item">
-                    <a href="/profile" class="nav-link ${path === '/profile' ? 'active' : ''} glitch-hover">
+                    <a href="profile.html" class="nav-link ${path.includes('profile') ? 'active' : ''} glitch-hover">
                         PROFILE
                     </a>
                 </div>
 ${user && user.plan === 'Admin' ? `
                  <div class="nav-item">
-                     <a href="/admin" class="nav-link ${path === '/admin' ? 'active' : ''} glitch-hover" style="position: relative;">
+                     <a href="admin.html" class="nav-link ${path.includes('admin') ? 'active' : ''} glitch-hover" style="position: relative;">
                          ADMIN
                      </a>
                  </div>
@@ -85,5 +85,5 @@ function toggleSidebar() {
 function logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    window.location.href = '/login';
+    window.location.href = 'login.html';
 }
