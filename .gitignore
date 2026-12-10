@@ -1,0 +1,25 @@
+# Node.js
+node_modules/
+logs/
+*.log
+npm-debug.log*
+
+# Go compiled binary
+cnc/cnc
+cnc/cnc.exe
+cnc/cnc.log
+
+# Flutter / Mobile build & IDE caches
+mobile_app/build/
+mobile_app/.dart_tool/
+mobile_app/.idea/
+mobile_app/.flutter-plugins
+mobile_app/.flutter-plugins-dependencies
+mobile_app/android/.gradle/
+mobile_app/android/local.properties
+
+# OS & Archives
+.DS_Store
+Thumbs.db
+*.zip
+
