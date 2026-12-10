@@ -609,9 +609,19 @@
         let tgChannelLink = "#";
         async function init() {
             try {
-                // Load Settings
-                const sRes = await fetch('/api/public/settings');
-                const settings = await sRes.json();
+                // Load Settings (with static fallback for GitHub Pages)
+                let settings = {
+                    siteName: 'G-STRESSER',
+                    siteTagline: 'Professional Cyber Intelligence & Stress Testing',
+                    telegramAdmin: 'https://t.me/ZzTLINHzZ',
+                    telegramChannel: 'https://t.me/G_STRESSER',
+                    discordLink: 'https://discord.gg/H2sZg2sYPu',
+                    contactEmail: 'support@vpsgen.com'
+                };
+                try {
+                    const sRes = await fetch('/api/public/settings');
+                    if (sRes.ok) settings = await sRes.json();
+                } catch (_) {}
 
                 // Settings - Safe loading
                 const sEl = (id) => document.getElementById(id);
@@ -638,9 +648,17 @@
                 // Check Session - Legacy check can be bypassed as header.js?v=1.1 handles it
                 const token = localStorage.getItem('token');
 
-                // Load Plans
-                const pRes = await fetch('/api/public/plans');
-                const plans = await pRes.json();
+                // Load Plans (with static fallback for GitHub Pages)
+                let plans = {
+                    Free: { slots: 2, concurrents: 2, maxTime: 200, price: '0đ', price_usd: 'FREE', period: '/Lifetime', api_access: true, cnc_access: true, features: ['2 Operation Slots', '2 Parallel Attacks', '200s Max Duration', 'Full API Access', 'Dashboard Stresser', 'CNC / C2 Terminal'] },
+                    VIP: { slots: 2, concurrents: 2, maxTime: 200, price: '0đ', price_usd: 'FREE', period: '/Lifetime', api_access: true, cnc_access: true, features: ['2 Operation Slots', '2 Parallel Attacks', '200s Max Duration', 'Full API Access', 'Dashboard Stresser', 'CNC / C2 Terminal'] },
+                    VIP1: { slots: 2, concurrents: 2, maxTime: 200, price: '0đ', price_usd: 'FREE', period: '/Lifetime', api_access: true, cnc_access: true, features: ['2 Operation Slots', '2 Parallel Attacks', '200s Max Duration', 'Full API Access', 'Dashboard Stresser', 'CNC / C2 Terminal'] },
+                    VIP2: { slots: 2, concurrents: 2, maxTime: 200, bypassBlacklist: true, price: '0đ', price_usd: 'FREE', period: '/Lifetime', api_access: true, cnc_access: true, features: ['2 Operation Slots', '2 Parallel Attacks', '200s Max Duration', 'Full API Access', 'CNC / C2 Terminal', 'Bypass Blacklist'] }
+                };
+                try {
+                    const pRes = await fetch('/api/public/plans');
+                    if (pRes.ok) plans = await pRes.json();
+                } catch (_) {}
                 const grid = document.getElementById('pricingGrid');
                 grid.innerHTML = '';
 
@@ -667,7 +685,7 @@
                             <span style="color:${p.api_access ? 'var(--neon-green)' : '#555'};">${apiB} API</span>
                             <span style="color:${p.cnc_access ? 'var(--neon-purple)' : '#555'};">${cncB} CNC</span>
                         </div>
-                        <button onclick="window.location.href='/register'" class="btn-neon" 
+                        <button onclick="window.location.href='register.html'" class="btn-neon" 
                                 style="width:100%; letter-spacing:1px; ${isF ? 'background:var(--neon-green);color:#000;border:none;' : ''}">
                             INITIALIZE ACCESS
                         </button>
