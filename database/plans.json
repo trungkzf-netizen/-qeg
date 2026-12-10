@@ -1,59 +1,59 @@
 {
     "Free": {
-        "slots": 0,
-        "concurrents": 0,
-        "maxTime": 0,
+        "slots": 2,
+        "concurrents": 2,
+        "maxTime": 200,
         "bypassBlacklist": false,
-        "price": "0.000đ",
-        "price_usd": "$0",
+        "price": "0đ",
+        "price_usd": "FREE",
         "period": "/Lifetime",
-        "api_access": false,
-        "cnc_access": false,
-        "tele_bot": false,
+        "api_access": true,
+        "cnc_access": true,
         "features": [
-            "No Attack Slots",
-            "No API Access",
-            "No CNC / C2 Access",
-            "No Telegram Bot"
+            "2 Operation Slots",
+            "2 Parallel Attacks",
+            "200s Max Duration",
+            "Full API Access",
+            "Dashboard Stresser",
+            "CNC / C2 Terminal"
         ]
     },
     "VIP": {
-        "slots": 1,
-        "concurrents": 1,
-        "maxTime": 60,
+        "slots": 2,
+        "concurrents": 2,
+        "maxTime": 200,
         "bypassBlacklist": false,
-        "price": "100.000đ",
-        "price_usd": "$4",
-        "period": "/month",
-        "api_access": false,
-        "cnc_access": false,
-        "tele_bot": true,
+        "price": "0đ",
+        "price_usd": "FREE",
+        "period": "/Lifetime",
+        "api_access": true,
+        "cnc_access": true,
         "features": [
-            "1 Operation Slot",
-            "1 Parallel Attack",
-            "60s Max Duration",
+            "2 Operation Slots",
+            "2 Parallel Attacks",
+            "200s Max Duration",
+            "Full API Access",
             "Dashboard Stresser",
-            "Telegram Bot Access"
+            "CNC / C2 Terminal"
         ]
     },
     "VIP1": {
         "slots": 2,
         "concurrents": 2,
-        "maxTime": 120,
+        "maxTime": 200,
         "bypassBlacklist": false,
-        "price": "250.000đ",
-        "price_usd": "$10",
-        "period": "/month",
+        "price": "0đ",
+        "price_usd": "FREE",
+        "period": "/Lifetime",
         "api_access": true,
-        "cnc_access": false,
-        "tele_bot": true,
+        "cnc_access": true,
         "features": [
             "2 Operation Slots",
             "2 Parallel Attacks",
-            "120s Max Duration",
+            "200s Max Duration",
             "Full API Access",
             "Dashboard Stresser",
-            "Telegram Bot Access"
+            "CNC / C2 Terminal"
         ]
     },
     "VIP2": {
@@ -61,19 +61,17 @@
         "concurrents": 2,
         "maxTime": 200,
         "bypassBlacklist": true,
-        "price": "500.000đ",
-        "price_usd": "$20",
-        "period": "/month",
+        "price": "0đ",
+        "price_usd": "FREE",
+        "period": "/Lifetime",
         "api_access": true,
         "cnc_access": true,
-        "tele_bot": true,
         "features": [
             "2 Operation Slots",
             "2 Parallel Attacks",
             "200s Max Duration",
             "Full API Access",
             "CNC / C2 Terminal",
-            "Telegram Bot Access",
             "Bypass Blacklist"
         ]
     },
@@ -87,7 +85,6 @@
         "period": "",
         "api_access": true,
         "cnc_access": true,
-        "tele_bot": true,
         "features": [
             "Unlimited Power",
             "Full System Access",

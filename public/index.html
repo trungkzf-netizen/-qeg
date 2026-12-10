@@ -656,20 +656,18 @@
                     // Access badges
                     const apiB = p.api_access ? '✅' : '❌';
                     const cncB = p.cnc_access ? '✅' : '❌';
-                    const botB = p.tele_bot ? '✅' : '❌';
 
                     card.innerHTML = `
                         ${isF ? '<span class="tag-popular">MOST POPULAR</span>' : ''}
                         <div class="price-name">${pName}</div>
                         <div class="price-amt">${p.price} <span style="font-size:1.2rem; color:var(--neon-green); opacity:0.8; margin-left:5px;">/ ${p.price_usd}</span></div>
-                        <div class="price-period">${p.period || '/month'}</div>
+                        <div class="price-period">${p.period || '/Lifetime'}</div>
                         <ul class="check-list">${feats}</ul>
                         <div style="display:flex; justify-content:center; gap:12px; margin:15px 0 20px; font-size:0.8rem; letter-spacing:0.5px;">
                             <span style="color:${p.api_access ? 'var(--neon-green)' : '#555'};">${apiB} API</span>
                             <span style="color:${p.cnc_access ? 'var(--neon-purple)' : '#555'};">${cncB} CNC</span>
-                            <span style="color:${p.tele_bot ? 'var(--neon-blue)' : '#555'};">${botB} BOT</span>
                         </div>
-                        <button onclick="window.open('${settings.telegramAdmin}', '_blank')" class="btn-neon" 
+                        <button onclick="window.location.href='/register'" class="btn-neon" 
                                 style="width:100%; letter-spacing:1px; ${isF ? 'background:var(--neon-green);color:#000;border:none;' : ''}">
                             INITIALIZE ACCESS
                         </button>
@@ -698,7 +696,6 @@
                             summary = `Stresser (${p.slots} slot, ${p.maxTime}s)`;
                             if (p.api_access) summary += ' + Full API';
                             if (p.cnc_access) summary += ' + CNC/C2 Terminal';
-                            if (p.tele_bot) summary += ' + Telegram Bot';
                             if (p.bypassBlacklist) summary += ' + Bypass Blacklist';
                         }
                         promoHTML += `<strong style="color: ${color};">${pName}</strong> — ${summary}<br>`;

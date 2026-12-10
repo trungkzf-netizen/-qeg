@@ -1,4 +1,4 @@
-# G-STRESSER
+![alt text](image.png)# G-STRESSER
 
 A comprehensive network stress testing platform with CNC (Command & Control) management system.
 
