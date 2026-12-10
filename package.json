@@ -6,6 +6,9 @@
     "dev": "node src/server.js",
     "start": "node src/server.js"
   },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

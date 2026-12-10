@@ -41,6 +41,7 @@ try {
 // Create Express app
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1);
 
 // Middleware
 const securityHeaders = require('./middleware/security');
